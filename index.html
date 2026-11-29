@@ -10,16 +10,20 @@
 <meta property="og:title" content="🤫 Confesionario">
 <meta property="og:description" content="Confesiones anónimas. Lee, comenta y reacciona.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<meta name="color-scheme" content="dark light">
 <title>Confesionario & AsdTV</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🤫%3C/text%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.json">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.ably.com/lib/ably.min-1.js"></script>
 <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
 
 <style>
-:root{--bg:#05060f;--glass:rgba(14,16,34,.55);--line:rgba(148,163,255,.14);--cyan:#22d3ee;--accent:#8b5cf6;--pink:#f472b6;--glow:rgba(34,211,238,.35);--ok:#34d399;--ok-bg:rgba(52,211,153,.1);--txt:#eef2ff;--dim:#8b93b8}
+:root{--bg:#05060f;--glass:rgba(14,16,34,.55);--line:rgba(148,163,255,.14);--cyan:#22d3ee;--accent:#8b5cf6;--pink:#f472b6;--glow:rgba(34,211,238,.35);--ok:#34d399;--ok-bg:rgba(52,211,153,.1);--txt:#eef2ff;--dim:#a3abd0}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--txt);margin:0;display:flex;flex-direction:column;align-items:center;min-height:100vh;min-height:100dvh}
@@ -237,9 +241,59 @@ html{color-scheme:dark}:root[data-theme=light]{color-scheme:light}
 .v-field input:focus { border-color: var(--cyan); }
 .v-field small { color: #8c95a8; font-size: 11px; }
 .v-card .v-go { width: 100%; margin-top: 10px; }
+/* ===== CAPA FUTURISTA ===== */
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif}
+h1,.estado h2,.lt,.stats b,.video-logo,.tabs button{font-family:'Space Grotesk','Poppins',system-ui,sans-serif}
+.bg::before{background:radial-gradient(45% 40% at 15% 15%,rgba(139,92,246,.45),transparent 70%),radial-gradient(40% 35% at 85% 25%,rgba(34,211,238,.32),transparent 70%),radial-gradient(45% 40% at 50% 100%,rgba(244,114,182,.24),transparent 70%)}
+.bg::after{background-size:56px 56px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}
+[data-theme=light] body::after{display:none}
+h1{letter-spacing:-.04em;text-shadow:0 0 80px rgba(34,211,238,.35)}
+.live{box-shadow:0 0 22px -6px var(--ok)}
+.post-box,.card,.modal-card,.estado{border-radius:24px;background:linear-gradient(160deg,rgba(24,27,58,.62),rgba(10,12,28,.5))}
+[data-theme=light] .post-box,[data-theme=light] .card,[data-theme=light] .modal-card,[data-theme=light] .estado{background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(236,240,255,.72))}
+.card{transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s}
+.card:hover{transform:translateY(-3px)}
+.card::after,.post-box::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(280px circle at var(--mx,50%) var(--my,0),rgba(34,211,238,.12),transparent 65%);opacity:0;transition:opacity .3s}
+.card:hover::after,.post-box:hover::after{opacity:1}
+.btn-post,.v-go{position:relative;overflow:hidden;letter-spacing:.02em}
+.btn-post{border-radius:16px}
+.btn-post::after,.v-go::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);transition:transform .6s;pointer-events:none}
+.btn-post:hover::after,.v-go:hover::after{transform:translateX(120%)}
+.btn-sm{border-radius:14px;backdrop-filter:blur(6px)}
+.tabs{padding:5px;border-radius:999px;box-shadow:0 10px 40px -18px #000}
+.tabs button{border-radius:999px}
+.tabs button:hover:not([aria-selected=true]){color:var(--txt);background:rgba(148,163,255,.08)}
+.tabs button[aria-selected=true]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 8px 28px -8px var(--glow),0 0 24px -6px rgba(139,92,246,.6)}
+@media (max-width:480px){.tabs{display:grid;grid-template-columns:1fr 1fr;width:100%;border-radius:22px}.tabs button{padding:10px 6px}}
+.lw{border-radius:18px;border:1px solid rgba(34,211,238,.35);box-shadow:0 0 40px -12px var(--glow)}
+.lhud{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(5,6,15,.45);letter-spacing:.04em}
+.sw{border-radius:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.sw:hover{transform:translateY(-2px) scale(1.06)}
+.zb button{border-radius:12px;transition:.2s}.zb button:hover{box-shadow:0 0 18px -4px var(--glow)}
+.video-wrapper{border-radius:26px;border-color:rgba(34,211,238,.4);box-shadow:0 0 0 1px rgba(139,92,246,.25),0 0 70px -18px rgba(34,211,238,.45)}
+.v-remote{border-radius:20px}
+.v-remote::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(34,211,238,.18);z-index:6}
+.v-go,.v-ic,.v-stop{border-radius:16px}
+.v-ic{backdrop-filter:blur(8px)}
+.v-pill{border-color:rgba(34,211,238,.25)}
+.video-logo{background:linear-gradient(90deg,#fbbf24,#f472b6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.video-logo b{-webkit-text-fill-color:#fff}
+.modal-overlay{backdrop-filter:blur(14px) saturate(1.2)}
+#toast{border-color:rgba(34,211,238,.45);box-shadow:0 10px 40px -10px var(--glow);border-radius:16px}
+.adm-card{max-width:560px;width:94%;text-align:left}
+.adm-tabs{display:flex;gap:4px;overflow-x:auto;margin:0 0 14px;padding:4px;background:rgba(5,6,15,.45);border:1px solid var(--line);border-radius:14px;scrollbar-width:none}
+.adm-tabs button{flex:1 0 auto;background:none;border:none;color:var(--dim);padding:8px 12px;border-radius:10px;font-weight:600;font-size:.85rem;cursor:pointer;white-space:nowrap}
+.adm-tabs button[aria-selected=true]{background:linear-gradient(135deg,#06b6d4,#8b5cf6);color:#fff}
+.adm-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.stats{grid-template-columns:repeat(auto-fit,minmax(88px,1fr))}
+.v-chk{display:flex;gap:8px;align-items:flex-start;text-align:left;font-size:12px;color:#8c95a8;line-height:1.4}.v-chk input{width:auto;margin-top:2px}.v-chk a{color:var(--cyan)}
+@media (max-width:380px){.tabs button{padding:9px 10px;font-size:.85rem}.v-bar{flex-wrap:wrap}.v-ic{width:44px;height:44px}.post-foot select{max-width:100%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<noscript><p style="padding:40px;text-align:center;color:#fff">Esta aplicación necesita JavaScript para funcionar.</p></noscript>
 <div class="bg" aria-hidden="true"></div>
 <div id="netbar" role="status">Sin conexión. Reconectando…</div>
 <div id="globalAlert" role="status"><span id="alertText"></span><button onclick="cerrarAlerta()" aria-label="Cerrar anuncio">✕</button></div>
@@ -250,10 +304,10 @@ html{color-scheme:dark}:root[data-theme=light]{color-scheme:light}
     <h1><span aria-hidden="true">🤫</span> <span class="grad">Confesionario</span></h1>
     <p class="sub">Lo que no te animas a decir, dilo aquí.</p>
     <nav class="tabs" role="tablist">
-      <button role="tab" id="tab-conf" aria-selected="true" onclick="tab('conf')">💬 Confesiones</button>
-      <button role="tab" id="tab-buzon" aria-selected="false" onclick="tab('buzon')">📥 Mi Buzón</button>
-      <button role="tab" id="tab-lienzo" aria-selected="false" onclick="tab('lienzo')">🎨 Lienzo</button>
-      <button role="tab" id="tab-video" aria-selected="false" onclick="tab('video')">📹 Videochat</button>
+      <button role="tab" id="tab-conf" aria-controls="vistaConf" aria-selected="true" onclick="tab('conf')">💬 Confesiones</button>
+      <button role="tab" id="tab-buzon" aria-controls="vistaBuzon" aria-selected="false" onclick="tab('buzon')">📥 Mi Buzón</button>
+      <button role="tab" id="tab-lienzo" aria-controls="vistaLienzo" aria-selected="false" onclick="tab('lienzo')">🎨 Lienzo</button>
+      <button role="tab" id="tab-video" aria-controls="vistaVideo" aria-selected="false" onclick="tab('video')">📹 Videochat</button>
     </nav>
   </header>
 
@@ -387,10 +441,10 @@ html{color-scheme:dark}:root[data-theme=light]{color-scheme:light}
       <footer class="v-bar">
         <button class="v-stop" id="stop" onclick="stopChat()" hidden>Parar</button>
         <button class="v-go" id="go" onclick="mainAction()">Comenzar</button>
-        <button class="v-ic" id="mic" onclick="toggleMic()" title="Micrófono">🎤</button>
-        <button class="v-ic" id="cam" onclick="toggleCam()" title="Cámara">📷</button>
-        <button class="v-ic" onclick="rotateCamera()" title="Girar cámara">🔄</button>
-        <button class="v-ic warn" onclick="reportAction()" title="Reportar">⚠️</button>
+        <button class="v-ic" id="mic" onclick="toggleMic()" title="Micrófono" aria-label="Micrófono">🎤</button>
+        <button class="v-ic" id="cam" onclick="toggleCam()" title="Cámara" aria-label="Cámara">📷</button>
+        <button class="v-ic" onclick="rotateCamera()" title="Girar cámara" aria-label="Girar cámara">🔄</button>
+        <button class="v-ic warn" onclick="reportAction()" title="Reportar" aria-label="Reportar">⚠️</button>
       </footer>
       <div class="v-landing" id="v-landing">
         <div class="v-card">
@@ -402,6 +456,7 @@ html{color-scheme:dark}:root[data-theme=light]{color-scheme:light}
             <input id="tags" type="text" placeholder="música, fútbol, anime" maxlength="80" autocomplete="off">
             <small>Separados por comas.</small>
           </div>
+          <label class="v-chk"><input type="checkbox" id="edad"> <span>Tengo 18 años o más y acepto las <a href="#" onclick="verTos();return false">normas de uso</a>.</span></label>
           <div class="err" id="landing-err" hidden style="color:var(--red); font-size:12px;"></div>
           <button class="v-go" id="start" onclick="beginFromLanding()">Comenzar</button>
           <div class="v-online" style="justify-content:center;"><span class="v-dot" id="landing-dot"></span><span><b id="landing-count">–</b> personas en línea</span></div>
@@ -409,30 +464,49 @@ html{color-scheme:dark}:root[data-theme=light]{color-scheme:light}
       </div>
     </div>
   </div>
-  <footer>Confesionario &copy; 2024</footer>
+  <footer>Confesionario &copy; 2026 · <a href="#" onclick="verTos();return false" style="color:inherit">Normas y privacidad</a></footer>
 </main>
 
-<div id="panelAdmin" class="modal-overlay" role="dialog" aria-modal="true">
-  <div class="modal-card">
-    <h3 style="margin-top:0">⚙️ Administración</h3>
+<div id="panelAdmin" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="admT">
+  <div class="modal-card adm-card">
+    <h3 id="admT" style="margin-top:0">⚙️ Administración</h3>
     <div id="adminLogin">
       <input type="email" id="admEmail" placeholder="Correo" autocomplete="username">
       <input type="password" id="admPass" placeholder="Contraseña" autocomplete="current-password">
       <button class="btn-post btn-wide" onclick="loginAdmin()">Entrar</button>
     </div>
     <div id="adminTools" hidden>
-      <div class="stats"><div><b id="stTotal">–</b>Publicadas</div><div><b id="stRep">–</b>Reportadas</div><div><b id="stOcu">–</b>Ocultas</div><div><b id="stHoy">–</b>Hoy</div><div><b id="stCom">–</b>Comentarios</div><div><b id="stLik">–</b>Likes</div></div>
-      <p class="hint" id="anuncioActualTxt"></p>
-      <p class="hint" id="stCats"></p>
-      <input type="text" id="adminCommandInput" placeholder="Mensaje para evento o anuncio..." maxlength="200">
-      <select id="anDur" aria-label="Duración"><option value="0">Sin caducidad</option><option value="1">Dura 1 hora</option><option value="24">Dura 24 horas</option></select>
-      <button class="btn-post btn-wide" onclick="lanzarEvento()">Lanzar como post 🔥</button>
-      <button class="btn-post btn-wide warn" onclick="publicarAnuncio()">Poner en barra roja 📢</button>
-      <button class="btn-post btn-wide alt" onclick="quitarAnuncio()">Quitar anuncio</button>
-      <button class="btn-post btn-wide danger" onclick="resetTodo()">Vaciar muro</button>
-      <button class="btn-post btn-wide alt" onclick="exportarCSV()">Exportar CSV ⬇️</button>
-      <button class="btn-post btn-wide alt" onclick="depurar()">Borrar antiguas 🧹</button>
-      <button class="btn-post btn-wide danger" onclick="vaciarLienzo()">Vaciar lienzo 🎨</button>
+      <p class="hint" id="admMail"></p>
+      <div class="adm-tabs" role="tablist" aria-label="Secciones de administración"><button role="tab" id="at-res" aria-selected="true" aria-controls="as-res" onclick="adminTab('res')">📊 Resumen</button><button role="tab" id="at-mod" aria-selected="false" aria-controls="as-mod" onclick="adminTab('mod')">🚩 Moderar</button><button role="tab" id="at-rep" aria-selected="false" aria-controls="as-rep" onclick="adminTab('rep')">🛰️ Reportes</button><button role="tab" id="at-anu" aria-selected="false" aria-controls="as-anu" onclick="adminTab('anu')">📢 Anuncios</button><button role="tab" id="at-lie" aria-selected="false" aria-controls="as-lie" onclick="adminTab('lie')">🎨 Lienzo</button><button role="tab" id="at-dat" aria-selected="false" aria-controls="as-dat" onclick="adminTab('dat')">💾 Datos</button></div>
+      <section id="as-res" class="adm-sec" role="tabpanel">
+        <div class="stats"><div><b id="stTotal">–</b>Publicadas</div><div><b id="stRep">–</b>Reportadas</div><div><b id="stOcu">–</b>Ocultas</div><div><b id="stHoy">–</b>Hoy</div><div><b id="stCom">–</b>Comentarios</div><div><b id="stLik">–</b>Likes</div><div><b id="stFij">–</b>Fijadas</div><div><b id="stPix">–</b>Píxeles</div></div>
+        <p class="hint" id="stCats"></p><p class="hint" id="anuncioActualTxt"></p>
+        <button class="btn-sm btn-wide" onclick="cargarStats()">↻ Actualizar</button>
+      </section>
+      <section id="as-mod" class="adm-sec" role="tabpanel" hidden>
+        <div id="listaMod"></div>
+        <div class="adm-row"><button class="btn-sm" onclick="modMasivo('mostrar')">👁️ Mostrar ocultas</button><button class="btn-sm" onclick="modMasivo('desfijar')">📌 Desfijar todo</button><button class="btn-sm" onclick="modMasivo('ocultar5')">🙈 Ocultar con ≥5 reportes</button></div>
+      </section>
+      <section id="as-rep" class="adm-sec" role="tabpanel" hidden><div id="listaRep"></div></section>
+      <section id="as-anu" class="adm-sec" role="tabpanel" hidden>
+        <input type="text" id="adminCommandInput" placeholder="Mensaje para evento o anuncio..." maxlength="200">
+        <select id="anDur" aria-label="Duración"><option value="0">Sin caducidad</option><option value="1">Dura 1 hora</option><option value="6">Dura 6 horas</option><option value="24">Dura 24 horas</option><option value="168">Dura 7 días</option></select>
+        <button class="btn-post btn-wide" onclick="lanzarEvento()">Lanzar como post 🔥</button>
+        <button class="btn-post btn-wide warn" onclick="publicarAnuncio()">Poner en barra roja 📢</button>
+        <button class="btn-post btn-wide alt" onclick="quitarAnuncio()">Quitar anuncio</button>
+      </section>
+      <section id="as-lie" class="adm-sec" role="tabpanel" hidden>
+        <p class="hint" id="lienzoInfo"></p>
+        <button class="btn-post btn-wide alt" onclick="borrarZona()">🧽 Borrar una zona</button>
+        <button class="btn-post btn-wide alt" onclick="bajarLienzo()">Descargar PNG ⬇️</button>
+        <button class="btn-post btn-wide danger" onclick="vaciarLienzo()">Vaciar lienzo 🎨</button>
+      </section>
+      <section id="as-dat" class="adm-sec" role="tabpanel" hidden>
+        <button class="btn-post btn-wide alt" onclick="exportarCSV()">Exportar CSV ⬇️</button>
+        <button class="btn-post btn-wide alt" onclick="exportarJSON()">Respaldo completo (JSON) 💾</button>
+        <button class="btn-post btn-wide alt" onclick="depurar()">Borrar antiguas 🧹</button>
+        <button class="btn-post btn-wide danger" onclick="resetTodo()">Vaciar muro</button>
+      </section>
       <button class="btn-sm btn-wide" onclick="logoutAdmin()">Cerrar sesión</button>
     </div>
     <button class="btn-sm btn-wide" onclick="cerrarAdmin()">Cerrar</button>
@@ -442,9 +516,13 @@ html{color-scheme:dark}:root[data-theme=light]{color-scheme:light}
 <button id="adminTrigger" onclick="abrirAdmin()" aria-label="Administración" hidden>⚙️</button>
 <button id="tema" aria-label="Cambiar tema">🌓</button>
 <button id="arriba" aria-label="Volver arriba">↑</button>
+<div id="tos" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="tosT" style="z-index:29000"><div class="modal-card adm-card"><h3 id="tosT" style="margin-top:0">📜 Normas de uso</h3><div class="hint" style="line-height:1.55;max-height:50vh;overflow:auto"><p><b>El videochat es solo para mayores de 18 años.</b></p><p>Prohibido: desnudez o contenido sexual, acoso, odio, amenazas, menores, compartir datos personales (teléfonos, enlaces, correos) y spam.</p><p><b>Qué pasa con los reportes:</b> cada reporte guarda fecha, IP, navegador y las últimas líneas del chat como evidencia. Moderación los revisa; si hay infracción se bloquea la IP y, ante contenido ilegal, puede avisarse a las autoridades. Los reportes revisados se eliminan a los 90 días.</p><p>Lo automático (teléfonos, enlaces, spam) se rechaza y lo grave se oculta hasta revisarlo. Eres responsable de lo que publicas.</p></div><button class="btn-post btn-wide" onclick="aceptarTos()">Entendido y acepto</button></div></div>
+<div id="dlg" class="modal-overlay" role="alertdialog" aria-modal="true" aria-labelledby="dlgT" aria-describedby="dlgP" style="z-index:30000"><div class="modal-card"><h3 id="dlgT" style="margin-top:0"></h3><p id="dlgP" class="hint"></p><input id="dlgIn" type="text" autocomplete="off" hidden aria-label="Respuesta"><div style="display:flex;gap:8px;margin-top:12px"><button class="btn-sm" id="dlgNo" style="flex:1"></button><button id="dlgOk" class="btn-post" style="flex:1"></button></div></div></div>
 <div id="toast" role="status"></div>
 
 <script>
+'use strict';
+/* ÍNDICE: 1) Núcleo y utilidades · 2) Confesiones · 3) Admin (login, pestañas, moderación) · 4) Anuncios · 5) Buzón · 6) Lienzo · 7) Videochat · 8) Realtime y arranque */
 if (typeof supabase === 'undefined') { document.body.insertAdjacentHTML('afterbegin', '<p style="padding:40px;text-align:center">No se pudo cargar el sitio. Recarga la página.</p>'); throw new Error('supabase-js no cargó'); }
 const client = supabase.createClient(
   'https://rutohcsjlmfqgtflatrg.supabase.co',
@@ -460,8 +538,10 @@ const REAC = ['😂', '😮', '😢'];
 const reacBtns = (p, id, mr) => REAC.map(e => `<button class="btn-sm" onclick="reaccionar(${id},'${e}')" ${(mr[id] || []).includes(e) ? 'disabled' : ''} aria-label="Reaccionar ${e}">${e} ${(p.reacciones && p.reacciones[e]) || 0}</button>`).join('');
 const vistos = new Set();
 
-const esc = t => { const d = document.createElement('div'); d.textContent = t ?? ''; return d.innerHTML; };
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const toast = t => { const e = $('toast'); e.textContent = t; e.classList.add('show'); setTimeout(() => e.classList.remove('show'), 3000); };
+window.addEventListener('error', e => { console.error(e.error || e.message); toast('Algo salió mal. Recarga si persiste.'); });
+window.addEventListener('unhandledrejection', e => { console.error(e.reason); toast('Error inesperado.'); });
 const alias = () => ANIMALES[Math.floor(Math.random() * ANIMALES.length)] + ' Anónimo';
 const leer = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
@@ -483,7 +563,7 @@ $('fCat').addEventListener('change', e => { fcat = e.target.value; limite = PAGI
 document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); $('buscar').focus(); } });
 window.addEventListener('scroll', () => $('arriba').classList.toggle('show', scrollY > 600), { passive: true });
 $('arriba').onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
-const aplicarTema = t => { document.documentElement.dataset.theme = t; document.querySelector('meta[name=theme-color]').content = t === 'light' ? '#f3f5ff' : '#09090b'; };
+const aplicarTema = t => { document.documentElement.dataset.theme = t; document.querySelector('meta[name=theme-color]').content = t === 'light' ? '#f3f5ff' : '#09090b'; $('tema').setAttribute('aria-pressed', String(t === 'light')); };
 aplicarTema(leer('tema', matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
 $('tema').onclick = () => { const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; guardar('tema', t); aplicarTema(t); };
 const borrador = leer('borrador', ''); if (borrador) { $('mainIn').value = borrador; $('mainIn').dispatchEvent(new Event('input')); }
@@ -494,6 +574,8 @@ async function publicar() {
   if (!msg) return toast('Escribe algo primero.');
   const comoAdmin = esAdmin && $('selAutor').value === 'admin';
   if (!comoAdmin && Date.now() - leer('ultimo_post', 0) < ESPERA_MS) return toast('Espera unos segundos para publicar de nuevo.');
+  const mal = !comoAdmin && automod(msg); if (mal) return toast('No se permiten ' + mal + '.');
+  if (!comoAdmin && !(await humano())) return;
   $('btnPublicar').disabled = true;
   const { error } = await client.from('confesiones').insert({ mensaje: msg, autor: comoAdmin ? ADMIN : alias(), categoria: $('selCat').value });
   $('btnPublicar').disabled = false;
@@ -529,7 +611,7 @@ async function reaccionar(id, e) {
 async function reportar(id) {
   const rep = leer('reportes_v1', []);
   if (rep.includes(id)) return;
-  if (!confirm('¿Reportar esta confesión?')) return;
+  if (!await dlg({ titulo: 'Reportar', texto: '¿Quieres reportar esta confesión?', ok: 'Reportar' })) return;
   const { error } = await client.rpc('reportar', { confesion_id: id });
   if (error) return toast('No se pudo reportar.');
   rep.push(id); guardar('reportes_v1', rep);
@@ -537,15 +619,20 @@ async function reportar(id) {
 }
 async function responder(id, e) {
   const txt = e.target.value.trim();
-  if (e.key !== 'Enter' || !txt) return;
+  if (e.key !== 'Enter' || !txt || e.isComposing) return;
+  e.preventDefault(); const inp = e.target; if (inp.disabled) return;
+  const mal = !esAdmin && automod(txt); if (mal) return toast('No se permiten ' + mal + '.');
+  if (!esAdmin && !(await humano())) return;
+  inp.disabled = true;
   const { error } = await client.from('respuestas').insert({ mensaje: txt.slice(0, 300), confesion_id: id });
+  inp.disabled = false;
   if (error) return toast('No se pudo comentar.');
   e.target.value = ''; cargarDatos();
 }
 
 async function cargarDatos() {
   let q = client.from('confesiones').select('id,mensaje,autor,likes,created_at,fijado,oculto,reportes,categoria,reacciones');
-  if (vista === 'guardadas') { const g = leer('guardadas_v1', []); q = q.in('id', g.length ? g : [0]); }
+  if (vista === 'guardadas') { const g = leer('guardadas_v1', []).filter(Number.isInteger); if (!g.length) { $('muro').innerHTML = '<p class="empty">⭐<br>Aún no guardaste nada.<br>Toca ☆ en una confesión para guardarla.</p>'; $('btnMas').hidden = true; return; } q = q.in('id', g); }
   if (busqueda) q = q.ilike('mensaje', '%' + busqueda.replace(/[%_\\,()]/g, ' ') + '%');
   if (fcat) q = q.eq('categoria', fcat);
   q = vista === 'top' ? q.order('likes', { ascending: false }) : q.order('fijado', { ascending: false });
@@ -574,12 +661,12 @@ async function cargarDatos() {
       <div class="msg${p.mensaje.length > 280 ? ' larga' : ''}">${esc(p.mensaje)}</div>
       ${p.mensaje.length > 280 ? `<button class="link" onclick="this.previousElementSibling.classList.toggle('larga');this.textContent=this.textContent==='Leer más'?'Leer menos':'Leer más'">Leer más</button>` : ''}
       <div class="actions">
-        <button class="btn-sm${id === popId ? ' pop' : ''}" onclick="darLike(${id})" ${likes.includes(id) ? 'disabled' : ''}>${likes.includes(id) ? '✅' : '❤️'} ${p.likes || 0}</button>
+        <button class="btn-sm${id === popId ? ' pop' : ''}" onclick="darLike(${id})" aria-label="Me gusta" ${likes.includes(id) ? 'disabled' : ''}>${likes.includes(id) ? '✅' : '❤️'} ${p.likes || 0}</button>
         ${reacBtns(p, id, mr)}
         <a class="btn-sm wa" href="https://wa.me/?text=${encodeURIComponent(p.mensaje)}" target="_blank" rel="noopener">WhatsApp</a>
-        <button class="btn-sm" onclick="compartir(${id})">🔗</button>
-        <button class="btn-sm" onclick="guardarPost(${id})">${gu.includes(id) ? '⭐' : '☆'}</button>
-        ${esAdmin ? '' : `<button class="btn-sm" onclick="reportar(${id})" ${reps.includes(id) ? 'disabled' : ''}>🚩</button>`}
+        <button class="btn-sm" onclick="compartir(${id})" aria-label="Copiar enlace">🔗</button>
+        <button class="btn-sm" onclick="guardarPost(${id})" aria-label="Guardar confesión">${gu.includes(id) ? '⭐' : '☆'}</button>
+        ${esAdmin ? '' : `<button class="btn-sm" onclick="reportar(${id})" aria-label="Reportar confesión" title="Reportar" ${reps.includes(id) ? 'disabled' : ''}>🚩</button>`}
       </div>
       ${esAdmin ? `<div class="adm">
         <button class="btn-sm" onclick="editar(${id},{fijado:${!p.fijado}})">${p.fijado ? 'Desfijar' : '📌 Fijar'}</button>
@@ -620,7 +707,7 @@ async function abrirAdmin() {
   $('adminLogin').hidden = !!session; $('adminTools').hidden = !session;
   $('panelAdmin').style.display = 'flex';
   (session ? $('adminTools').querySelector('button') : $('admEmail')).focus();
-  if (session) cargarStats();
+  if (session) { $('admMail').textContent = '🛡️ ' + (session.user.email || 'admin'); adminTab('res'); }
 }
 function cerrarAdmin() { $('panelAdmin').style.display = 'none'; if (!$('adminTrigger').hidden) $('adminTrigger').focus(); }
 window.addEventListener('hashchange', () => { $('adminTrigger').hidden = !esAdmin && location.hash !== '#admin'; });
@@ -645,6 +732,7 @@ async function cargarStats() {
   $('stLik').textContent = lk ? lk.reduce((a, r) => a + (r.likes || 0), 0) : '–';
   $('stCats').textContent = (await Promise.all(Object.keys(CATS).map(k => c(base().eq('categoria', k)).then(n => CATS[k] + ' ' + n)))).join(' · ');
   $('anuncioActualTxt').textContent = anuncioActual ? '📢 Anuncio activo: ' + anuncioActual : 'Sin anuncio activo.';
+  $('stPix').textContent = pix.size; $('stFij').textContent = await c(base().eq('fijado', true));
 }
 async function editar(id, cambios) {
   const { error } = await client.from('confesiones').update(cambios).eq('id', id);
@@ -652,7 +740,7 @@ async function editar(id, cambios) {
   cargarDatos();
 }
 async function borrar(id) {
-  if (!confirm('¿Borrar esta confesión y sus comentarios?')) return;
+  if (!await dlg({ titulo: 'Borrar confesión', texto: 'Se borrará con todos sus comentarios.', ok: 'Borrar', peligro: true })) return;
   const { error } = await client.from('confesiones').delete().eq('id', id);
   if (error) return toast('Sin permiso o error.');
   cargarDatos();
@@ -687,18 +775,18 @@ async function exportarCSV() {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast('Exportadas ' + data.length + ' (máx. 1000).');
 }
 async function depurar() {
-  const d = parseInt(prompt('¿Borrar confesiones con más de cuántos días? (fijadas se conservan)', '30'), 10);
+  const d = parseInt(await dlg({ titulo: 'Borrar antiguas', texto: '¿Con más de cuántos días? (las fijadas se conservan)', input: true, ok: 'Continuar' }), 10);
   if (!d || d < 1) return;
   const desde = new Date(Date.now() - d * 864e5).toISOString();
   const { count } = await client.from('confesiones').select('*', { count: 'exact', head: true }).lt('created_at', desde).eq('fijado', false);
   if (!count) return toast('No hay confesiones tan antiguas.');
-  if (!confirm(`Se borrarán ${count} confesiones. No se puede deshacer.`)) return;
+  if (!await dlg({ titulo: 'Confirmar', texto: `Se borrarán ${count} confesiones. No se puede deshacer.`, ok: 'Borrar', peligro: true })) return;
   const { error } = await client.from('confesiones').delete().lt('created_at', desde).eq('fijado', false);
   if (error) return toast('Sin permiso o error.');
   toast('Se borraron ' + count + '.'); cargarDatos(); cargarStats();
 }
 async function resetTodo() {
-  if ((prompt('Esto borra TODAS las confesiones.\nEscribe BORRAR para confirmar:') || '').trim() !== 'BORRAR') return toast('Cancelado.');
+  if (((await dlg({ titulo: 'Vaciar muro', texto: 'Esto borra TODAS las confesiones. Escribe BORRAR para confirmar.', input: true, ok: 'Vaciar', peligro: true })) || '').trim() !== 'BORRAR') return toast('Cancelado.');
   const { error } = await client.from('confesiones').delete().neq('id', 0);
   if (error) return toast('Sin permiso o error al borrar.');
   location.reload();
@@ -711,7 +799,7 @@ window.addEventListener('online', () => { $('netbar').classList.remove('show'); 
 if (!navigator.onLine) $('netbar').classList.add('show');
 
 function tab(n) {
-  if (state !== 'idle' && n !== 'video') stopChat();
+  if (n !== 'video' && videoInitialized) releaseVideo();
   document.body.classList.toggle('video-mode', n === 'video');
   $('vistaConf').hidden = n !== 'conf';
   $('vistaLienzo').hidden = n !== 'lienzo';
@@ -742,14 +830,14 @@ const FR = ['¿Qué quieres confesar hoy?', 'Algo que nunca le contaste a nadie�
 $('mainIn').placeholder = FR[Math.floor(Math.random() * FR.length)];
 
 function crearMiBuzon() {
-  const id = Math.random().toString(36).substring(2, 8) + Math.random().toString(36).substring(2, 8);
+  const id = Array.from(crypto.getRandomValues(new Uint8Array(20)), b => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('');
   guardar('mi_buzon_id', id);
   actualizarUIBuzon();
   toast('¡Buzón creado! Guarda tu código secreto.');
 }
-function recuperarCuenta() {
-  const code = prompt("Pega tu Código Secreto aquí:");
-  if (code && code.trim().length > 5) {
+async function recuperarCuenta() {
+  const code = await dlg({ titulo: 'Recuperar buzón', texto: 'Pega tu código secreto.', input: true, ok: 'Entrar' });
+  if (code && /^[a-z0-9]{8,64}$/i.test(code.trim())) {
     guardar('mi_buzon_id', code.trim());
     actualizarUIBuzon();
     toast('Cuenta recuperada.');
@@ -814,8 +902,8 @@ async function cargarBuzon() {
           </div>
         ` : `
           <div style="display:flex; gap:6px;">
-            <input type="text" id="resp_${m.id}" placeholder="Responder..." style="flex:1; background:transparent; border:1px solid var(--line); color:#fff; padding:8px; border-radius:8px;">
-            <button class="btn-sm" onclick="responderBuzon('${m.id}', this)" style="background:var(--cyan); color:#000;">Responder</button>
+            <input type="text" id="resp_${esc(m.id)}" placeholder="Responder..." style="flex:1; background:transparent; border:1px solid var(--line); color:#fff; padding:8px; border-radius:8px;">
+            <button class="btn-sm" data-id="${esc(m.id)}" onclick="responderBuzon(this.dataset.id, this)" style="background:var(--cyan); color:#000;">Responder</button>
           </div>
         `}
       </div>
@@ -842,7 +930,7 @@ async function cargarBuzon() {
         ` : `<p style="font-size:.85rem; color:#fbbf24; margin-bottom:10px;">Aún sin respuesta...</p>`}
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <span class="time">${hace(m.created_at)}</span>
-          <a href="#respuesta/${m.id}" class="btn-sm" style="font-size:0.75rem; padding:4px 8px;">Ver enlace directo</a>
+          <a href="#respuesta/${esc(m.id)}" class="btn-sm" style="font-size:0.75rem; padding:4px 8px;">Ver enlace directo</a>
         </div>
       </div>
     `).join('');
@@ -877,6 +965,8 @@ async function enviarMensajeBuzon() {
   const msg = $('buzonMensajeInput').value.trim();
   if (!msg) return toast('Escribe un mensaje primero.');
   if (!destinatarioActivo) return;
+  const mal = automod(msg); if (mal) return toast('No se permiten ' + mal + '.');
+  if (!(await humano())) return;
   $('btnEnviarBuzon').disabled = true;
   $('btnEnviarBuzon').textContent = 'Enviando...';
   const { data, error } = await client.from('buzon').insert({ destinatario: destinatarioActivo, mensaje: msg }).select().single();
@@ -918,8 +1008,12 @@ async function cargarRespuestaEnviada(idMensaje) {
 }
 function verificarRuta() {
   const hash = location.hash;
-  if (hash.startsWith('#buzon/')) { const id = hash.replace('#buzon/', ''); if (id) { prepararVistaEnvio(id); return true; } }
-  else if (hash.startsWith('#respuesta/')) { const id = hash.replace('#respuesta/', ''); if (id) { cargarRespuestaEnviada(id); return true; } }
+  if (hash.startsWith('#buzon/') || hash.startsWith('#respuesta/')) {
+    const esB = hash.startsWith('#buzon/'), id = hash.slice(esB ? 7 : 11);
+    if (/^[A-Za-z0-9_-]{1,64}$/.test(id)) { if (esB) prepararVistaEnvio(id); else cargarRespuestaEnviada(id); return true; }
+    toast('El enlace no es válido.');
+  }
+  
   else if (hash === '#buzon') { tab('buzon'); return false; }
   else if (hash === '#lienzo') { tab('lienzo'); return false; }
   else if (hash === '#video') { tab('video'); return false; }
@@ -939,6 +1033,7 @@ const PAL = [
   '#BE0039', '#FFB470', '#FFF8B8', '#00CC78',
   '#7EED56', '#00756F', '#009EAA', '#2450A4'
 ];
+const LIMITE_IMPORTACION = 90000, LOTE_IMPORT = 5000;
 const pix = new Map(), ps = new Map();
 let colorSel = '#E50000', ti, tl, Z = 1, OX = 0, OY = 0, mov = 0, rep = false;
 const elegir = (hex) => {
@@ -1006,12 +1101,12 @@ async function pintar(x, y) {
 // --- CARGA DEL LIENZO (corregido: 1 sola petición RPC) ---
 async function cargarLienzo() {
   const { data, error } = await client.rpc('obtener_lienzo');
-  if (error || !data) { console.error('cargarLienzo:', error); return; }
+  if (error || !data) { console.error('cargarLienzo:', error); toast('No se pudo cargar el lienzo.'); return; }
   pix.clear();
   ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, N, N);
-  data.forEach(row => {
+  data.forEach((row, i) => {
     const x = row[0], y = row[1], c = row[2];
-    pix.set(y * N + x, { x, y, c, t: 0 });
+    pix.set(y * N + x, { x, y, c, t: row[3] ? (Date.parse(row[3]) || i) : i });
     dibujar(x, y, c);
   });
   $('cuenta').textContent = pix.size + ' píxeles';
@@ -1031,7 +1126,7 @@ function bajarLienzo() {
   c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'lienzo.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); });
 }
 async function vaciarLienzo() {
-  if ((prompt('Esto borra todo el dibujo.\nEscribe BORRAR para confirmar:') || '').trim() !== 'BORRAR') return toast('Cancelado.');
+  if (((await dlg({ titulo: 'Vaciar lienzo', texto: 'Esto borra todo el dibujo. Escribe BORRAR para confirmar.', input: true, ok: 'Vaciar', peligro: true })) || '').trim() !== 'BORRAR') return toast('Cancelado.');
   const { error } = await client.from('pixeles').delete().gte('x', 0);
   if (error) return toast('Sin permiso o error.');
   cargarLienzo(); toast('Lienzo vaciado.');
@@ -1091,7 +1186,13 @@ async function colocarImagenEn(x, y) {
   });
   if (!lote.length) return toast('La imagen no cabe en esa posición.');
   toast(`Colocando ${lote.length} píxeles...`);
-  const { data, error } = await client.rpc('importar_imagen', { p_pixeles: lote });
+  if (lote.length > LIMITE_IMPORTACION) return toast('Imagen demasiado grande.');
+  let data = 0, error = null;
+  for (let i = 0; i < lote.length && !error; i += LOTE_IMPORT) {
+    const r = await client.rpc('importar_imagen', { p_pixeles: lote.slice(i, i + LOTE_IMPORT) });
+    error = r.error; data += Number(r.data) || 0;
+    if (!error && lote.length > LOTE_IMPORT) toast(`Importando… ${Math.min(i + LOTE_IMPORT, lote.length)}/${lote.length}`);
+  }
   if (error) {
     console.error(error);
     toast('Error al importar. ¿Eres admin?');
@@ -1113,7 +1214,20 @@ let peer, localStream, call, dataConn;
 let state = 'idle', facing = 'user', micOn = true, camOn = true;
 let blockList = [];
 let myTags = [], searchStart = 0, searchTimer = null, connectTimer = null, gotStream = false;
-let videoInitialized = false;
+let videoInitialized = false, streakTimer = null;
+const TIMEOUT_LLAMADA = 9000;
+function releaseVideo() {
+  clearInterval(searchTimer); clearInterval(streakTimer); clearTimeout(connectTimer);
+  endSession(); setVState('idle'); $('v-log').innerHTML = '';
+  if (localStream) { localStream.getTracks().forEach(t => t.stop()); localStream = null; }
+  $('local-view').srcObject = null;
+  try { if (networkingChannel) networkingChannel.presence.leave(); } catch (e) {}
+  try { if (ablyInstance) ablyInstance.close(); } catch (e) {}
+  try { if (peer) peer.destroy(); } catch (e) {}
+  ablyInstance = networkingChannel = peer = null; videoInitialized = false;
+  ['online-dot', 'landing-dot'].forEach(x => $(x).classList.remove('on'));
+  $('v-landing').hidden = false; $('start').disabled = false; $('start').textContent = 'Comenzar';
+}
 
 const ABLY_SECRET = 'HIAY1w.x1_3_Q:8kTgjL3KPHdx8_NsMeccHEcrOI_g5NAqj76-aDBl3Fs';
 
@@ -1187,7 +1301,7 @@ async function initVideoApp() {
   if (videoInitialized) return;
   videoInitialized = true;
   checkStreak(); renderStreak(); setVState('idle');
-  setInterval(checkStreak, 60000);
+  streakTimer = setInterval(checkStreak, 60000);
   try {
     localStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing }, audio: true });
     $('local-view').srcObject = localStream;
@@ -1195,16 +1309,17 @@ async function initVideoApp() {
     const err = $('landing-err');
     err.hidden = false;
     err.textContent = 'No se pudo acceder a la cámara o el micrófono. Permite el acceso y recarga la página.';
-    $('start').disabled = true;
+    $('start').disabled = true; videoInitialized = false;
     return;
   }
   ablyInstance = new Ably.Realtime(ABLY_SECRET);
   networkingChannel = ablyInstance.channels.get('recreo-match');
-  peer = new Peer();
+  peer = new Peer({ config: { iceServers: ICE_SERVERS } });
   peer.on('open', id => {
     ['online-dot', 'landing-dot'].forEach(x => $(x).classList.add('on'));
     try { networkingChannel.presence.enter({ uid: id }); } catch (e) {}
   });
+  peer.on('disconnected', () => { try { peer.reconnect(); } catch (e) {} });
   peer.on('error', e => { console.warn('Peer:', e.type); if (state === 'connecting') retrySearch(); });
   peer.on('call', incoming => {
     if (state !== 'searching' || blockList.includes(incoming.peer)) { incoming.close(); return; }
@@ -1230,11 +1345,17 @@ async function initVideoApp() {
   try { networkingChannel.presence.subscribe(refreshCount); refreshCount(); } catch (e) {}
 }
 
-function beginFromLanding() {
+async function beginFromLanding() {
+  if (!$('edad').checked) return toast('Debes confirmar que tienes 18 años o más.');
+  if (!(await humano())) return;
   myTags = parseTags($('tags').value);
-  $('v-landing').hidden = true;
-  startSearch();
-  $('msg').focus();
+  const go = () => { $('v-landing').hidden = true; $('start').disabled = false; $('start').textContent = 'Comenzar'; startSearch(); $('msg').focus(); };
+  if (peer && peer.id) return go();
+  $('start').disabled = true; $('start').textContent = 'Conectando…';
+  let n = 0; const w = setInterval(() => {
+    if (peer && peer.id) { clearInterval(w); go(); }
+    else if (++n > 40) { clearInterval(w); $('start').disabled = false; $('start').textContent = 'Comenzar'; toast('No se pudo conectar. Intenta de nuevo.'); }
+  }, 250);
 }
 
 function startSearch() {
@@ -1265,7 +1386,7 @@ function startCall(targetId, common) {
 function attach(c, common) {
   gotStream = false;
   clearTimeout(connectTimer);
-  connectTimer = setTimeout(() => { if (!gotStream) retrySearch(); }, 9000);
+  connectTimer = setTimeout(() => { if (!gotStream) retrySearch(); }, TIMEOUT_LLAMADA);
   c.on('stream', remote => {
     if (gotStream) return;
     gotStream = true;
@@ -1336,10 +1457,15 @@ function sendMessage() {
   i.value = '';
 }
 
-function reportAction() {
+async function reportAction() {
   if (!call) { toast('No hay nadie a quien reportar.'); return; }
-  blockTemp(call.peer, 10 * 60 * 1000);
-  toast('Usuario reportado y bloqueado.');
+  const motivo = await dlg({ titulo: 'Reportar usuario', texto: 'Cuéntanos qué pasó (opcional). Tu reporte llega a moderación junto con las últimas líneas del chat.', input: true, ok: 'Enviar reporte', peligro: true });
+  if (motivo === null) return;
+  const objetivo = call.peer, chat = [...$('v-log').children].slice(-8).map(n => n.className.replace('v-m ', '') + ': ' + n.textContent);
+  const { error } = await client.rpc('reportar_item', { p_tipo: 'video', p_objetivo: objetivo, p_motivo: motivo.slice(0, 300), p_detalles: { tags: myTags, chat } });
+  if (error) console.error(error);
+  blockTemp(objetivo, 10 * 60 * 1000);
+  toast(error ? 'Usuario bloqueado, pero no se pudo enviar el reporte.' : 'Reporte enviado y usuario bloqueado.');
   mainAction();
 }
 
@@ -1417,7 +1543,159 @@ client.channel('muro')
   })
   .subscribe();
 
+// ==== UI: modal reutilizable + brillo que sigue al puntero ====
+function dlg({ titulo = '', texto = '', input = false, ok = 'Aceptar', cancelar = 'Cancelar', peligro = false } = {}) {
+  return new Promise(res => {
+    const o = $('dlg'), inp = $('dlgIn'), b = $('dlgOk'), no = $('dlgNo'), prev = document.activeElement;
+    $('dlgT').textContent = titulo; $('dlgP').textContent = texto;
+    inp.hidden = !input; inp.value = ''; b.textContent = ok; no.textContent = cancelar;
+    b.className = 'btn-post' + (peligro ? ' danger' : '');
+    const fin = v => { o.style.display = 'none'; o.onkeydown = b.onclick = no.onclick = null; if (prev && prev.focus) prev.focus(); res(v); };
+    b.onclick = () => fin(input ? inp.value : true);
+    no.onclick = () => fin(input ? null : false);
+    o.onkeydown = e => { if (e.key === 'Escape') { e.stopPropagation(); fin(input ? null : false); } else if (e.key === 'Enter' && input) fin(inp.value); };
+    o.style.display = 'flex'; (input ? inp : b).focus();
+  });
+}
+document.addEventListener('pointermove', e => {
+  const c = e.target.closest && e.target.closest('.card,.post-box'); if (!c) return;
+  const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+}, { passive: true });
+
+// ==== ADMIN: pestañas, moderación y datos ====
+function adminTab(n) {
+  ['res', 'mod', 'rep', 'anu', 'lie', 'dat'].forEach(k => { $('as-' + k).hidden = k !== n; $('at-' + k).setAttribute('aria-selected', String(k === n)); });
+  if (n === 'mod') cargarModeracion();
+  if (n === 'rep') cargarReportes();
+  if (n === 'res') cargarStats();
+  if (n === 'lie') $('lienzoInfo').textContent = pix.size + ' píxeles pintados · lienzo de ' + N + '×' + N;
+}
+async function cargarModeracion() {
+  const L = $('listaMod'); L.innerHTML = '<div class="skeleton" style="height:70px"></div>';
+  const { data, error } = await client.from('confesiones').select('id,mensaje,reportes,oculto').or('reportes.gt.0,oculto.eq.true').order('reportes', { ascending: false }).limit(25);
+  if (error) { L.innerHTML = '<p class="empty">No se pudo cargar.</p>'; return; }
+  L.innerHTML = data.length ? data.map(p => { const id = Number(p.id); return `<div class="sent-msg"><p class="msg" style="font-size:.9rem;margin:0 0 8px">${esc(String(p.mensaje).slice(0, 160))}</p><div class="adm-row"><span class="badge g">🚩 ${Number(p.reportes) || 0}</span>${p.oculto ? '<span class="badge g">Oculto</span>' : ''}<button class="btn-sm" onclick="modAccion(${id},{oculto:${!p.oculto},reportes:0})">${p.oculto ? 'Mostrar' : 'Ocultar'}</button><button class="btn-sm" onclick="modAccion(${id},{reportes:0})">Descartar</button><button class="btn-sm" onclick="borrar(${id}).then(cargarModeracion)" aria-label="Borrar">🗑️</button></div></div>`; }).join('') : '<p class="empty">✅ Sin reportes pendientes.</p>';
+}
+async function modAccion(id, c) { await editar(id, c); cargarModeracion(); }
+async function modMasivo(t) {
+  const q = client.from('confesiones');
+  const ops = { mostrar: () => q.update({ oculto: false }).eq('oculto', true), desfijar: () => q.update({ fijado: false }).eq('fijado', true), ocultar5: () => q.update({ oculto: true }).gte('reportes', 5) };
+  if (!await dlg({ titulo: 'Acción masiva', texto: 'Se aplicará a todas las confesiones que coincidan.', ok: 'Aplicar' })) return;
+  const { error } = await ops[t]();
+  if (error) return toast('Sin permiso o error.');
+  toast('Hecho.'); cargarModeracion(); cargarDatos();
+}
+async function borrarZona() {
+  const v = await dlg({ titulo: 'Borrar zona del lienzo', texto: 'Escribe x1,y1,x2,y2 (0 a ' + (N - 1) + '). Ej: 100,100,200,200', input: true, ok: 'Borrar', peligro: true });
+  if (!v) return;
+  const [x1, y1, x2, y2] = v.split(',').map(n => parseInt(n, 10));
+  if ([x1, y1, x2, y2].some(n => !Number.isInteger(n) || n < 0 || n >= N)) return toast('Coordenadas inválidas.');
+  const { error } = await client.from('pixeles').delete().gte('x', Math.min(x1, x2)).lte('x', Math.max(x1, x2)).gte('y', Math.min(y1, y2)).lte('y', Math.max(y1, y2));
+  if (error) return toast('Sin permiso o error.');
+  toast('Zona borrada.'); cargarLienzo();
+}
+async function exportarJSON() {
+  const [c, r] = await Promise.all([client.from('confesiones').select('*').order('created_at', { ascending: false }).limit(1000), client.from('respuestas').select('*').order('created_at', { ascending: false }).limit(2000)]);
+  if (c.error || r.error) return toast('No se pudo exportar.');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ exportado: new Date().toISOString(), confesiones: c.data, respuestas: r.data }, null, 2)], { type: 'application/json' }));
+  a.download = 'respaldo-confesionario.json'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast('Respaldo descargado.');
+}
+
+// ==== SEGURIDAD: captcha ligero, automoderación, normas y TURN ====
+const TURN = { urls: '', username: '', credential: '' }; // rellena con tu proveedor TURN (coturn, Metered, Cloudflare)
+const ICE_SERVERS = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }, ...(TURN.urls ? [TURN] : [])];
+const AUTOMOD = [[/(?:\+?\d[\s().-]*){8,}/, 'teléfonos'], [/https?:\/\/|www\.|\b[\w-]+\.(?:com|net|org|io|me|xyz|ly)\b/i, 'enlaces'], [/[\w.+-]+@[\w-]+\.[a-z]{2,}/i, 'correos'], [/(.)\1{9,}/, 'spam repetitivo']];
+const automod = t => { const r = AUTOMOD.find(([re]) => re.test(t)); return r ? r[1] : null; };
+async function humano() {
+  if (Date.now() - Number(sessionStorage.getItem('humano') || 0) < 30 * 60000) return true;
+  const a = 2 + Math.floor(Math.random() * 8), b = 2 + Math.floor(Math.random() * 8);
+  const r = await dlg({ titulo: 'Verificación rápida', texto: `¿Cuánto es ${a} + ${b}?`, input: true, ok: 'Verificar' });
+  if (r === null) return false;
+  if (parseInt(r, 10) !== a + b) { toast('Respuesta incorrecta.'); return false; }
+  sessionStorage.setItem('humano', String(Date.now())); return true;
+}
+function verTos() { $('tos').style.display = 'flex'; $('tos').querySelector('button').focus(); }
+function aceptarTos() { guardar('tos_v1', true); $('tos').style.display = 'none'; }
+if (!leer('tos_v1', false)) verTos();
+
+// ==== ADMIN: bandeja de reportes (IP, navegador, evidencia) ====
+async function cargarReportes() {
+  const L = $('listaRep'); L.innerHTML = '<div class="skeleton" style="height:70px"></div>';
+  const { data, error } = await client.from('reportes').select('*').order('created_at', { ascending: false }).limit(30);
+  if (error) { L.innerHTML = '<p class="empty">No se pudo cargar. ¿Ejecutaste setup.sql?</p>'; return; }
+  L.innerHTML = data.length ? data.map(r => `<div class="sent-msg"><div class="adm-row"><span class="badge">${esc(r.tipo)}</span><span class="badge g">${esc(r.estado)}</span><span class="time">${hace(r.created_at)}</span></div><p class="msg" style="font-size:.85rem;margin:8px 0">${esc(r.motivo || 'Sin motivo')}</p><p class="hint" style="margin:0 0 6px">Objetivo: ${esc(r.objetivo)}<br>IP: ${esc(r.ip || '–')}<br>Navegador: ${esc((r.ua || '').slice(0, 90))}</p>${r.detalles && Object.keys(r.detalles).length ? `<details><summary class="hint">Evidencia</summary><pre style="white-space:pre-wrap;font-size:.75rem;overflow-wrap:anywhere">${esc(JSON.stringify(r.detalles, null, 1))}</pre></details>` : ''}<div class="adm-row"><button class="btn-sm" onclick="repEstado(${Number(r.id)},'revisado')">✔ Revisado</button>${r.ip ? `<button class="btn-sm" data-ip="${esc(r.ip)}" onclick="banIP(this.dataset.ip)">🚫 Banear IP 24 h</button>` : ''}</div></div>`).join('') : '<p class="empty">✅ Sin reportes.</p>';
+}
+async function repEstado(id, estado) { const { error } = await client.from('reportes').update({ estado }).eq('id', id); if (error) return toast('Sin permiso o error.'); cargarReportes(); }
+async function banIP(ip) {
+  if (!await dlg({ titulo: 'Banear IP', texto: 'Se bloqueará ' + ip + ' durante 24 horas.', ok: 'Banear', peligro: true })) return;
+  const { error } = await client.rpc('admin_ban', { p_ip: ip, p_horas: 24, p_motivo: 'Reporte de moderación' });
+  toast(error ? 'Sin permiso o error.' : 'IP baneada 24 h.');
+}
+
 verificarRuta();
 </script>
 </body>
 </html>
+
+<!--
+=== DOCUMENTACION DE SEGURIDAD (fase 2) ===
+
+1) RIESGOS DE CLAVES HARDCODEADAS
+ - ABLY_SECRET es una clave de API completa: cualquiera puede publicar, suscribirse y gastar tu cuota. Rotala si se abusa.
+ - La anon key de Supabase es publica por diseno; toda la seguridad depende 100% de RLS y de los RPC.
+ - GitHub Pages no permite cabeceras: Permissions-Policy, X-Content-Type-Options y frame-ancestors no se pueden poner via meta. Usa Cloudflare delante.
+ - La CSP mantiene 'unsafe-inline' porque hay decenas de onclick="" en el HTML. Para quitarlo hay que migrar a addEventListener y usar hashes. No se hizo para no romper nada.
+
+2) MIGRACION (sin aplicar)
+ a. Crear Edge Function "ably-token" (Deno) que guarde ABLY_KEY como secret (supabase secrets set) y devuelva un TokenRequest con capability limitada al canal recreo-match.
+ b. En el cliente: new Ably.Realtime({ authUrl: '<url de la funcion>' }) y borrar ABLY_SECRET.
+ c. Rotar la clave actual en el panel de Ably.
+ d. Activar supabase.auth.signInAnonymously() para tener auth.uid() y limitar por usuario en servidor.
+
+3) RLS (pegar en Supabase SQL Editor, ajustar nombres de columnas)
+ create or replace function is_admin() returns boolean language sql stable as $$ select coalesce(auth.jwt()->'app_metadata'->>'role','') = 'admin' $$;
+ (asigna el rol: update auth.users set raw_app_meta_data = raw_app_meta_data || '{"role":"admin"}' where email = 'TU_EMAIL';)
+
+ alter table confesiones enable row level security;
+ create policy conf_read on confesiones for select using (oculto = false or is_admin());
+ create policy conf_ins on confesiones for insert with check (length(mensaje) between 1 and 500 and likes = 0 and reportes = 0 and fijado = false and oculto = false and autor <> '🛡️ ADMIN');
+ create policy conf_adm_ins on confesiones for insert with check (is_admin());
+ create policy conf_adm_upd on confesiones for update using (is_admin()) with check (is_admin());
+ create policy conf_adm_del on confesiones for delete using (is_admin());
+
+ alter table respuestas enable row level security;
+ create policy resp_read on respuestas for select using (true);
+ create policy resp_ins on respuestas for insert with check (length(mensaje) between 1 and 300);
+ create policy resp_adm_del on respuestas for delete using (is_admin());
+
+ alter table anuncio enable row level security;
+ create policy an_read on anuncio for select using (true);
+ create policy an_adm on anuncio for all using (is_admin()) with check (is_admin());
+
+ alter table pixeles enable row level security;
+ create policy px_read on pixeles for select using (true);
+ create policy px_adm_del on pixeles for delete using (is_admin());
+ (sin policy de insert/update: solo se pinta via RPC pintar)
+
+ alter table buzon enable row level security;
+ create policy bz_ins on buzon for insert with check (length(mensaje) between 1 and 300 and respuesta is null);
+ (NO crear policy de select para anon: hoy el cliente lee buzon con .from('buzon').select(); migrar a RPC leer_envio(id) y leer_buzon(codigo) security definer)
+
+ RPC: revoke execute on function importar_imagen(jsonb), pintar(int,int,text) from public, anon; grant execute on function importar_imagen(jsonb) to authenticated;
+ Dentro de importar_imagen: if not is_admin() then raise exception 'forbidden'; end if; if jsonb_array_length(p_pixeles) > 5000 then raise exception 'lote grande'; end if;
+ Dentro de pintar: validar 0<=px,py<1000, col ~ '^#[0-9A-Fa-f]{6}$' y cooldown de 10 s por auth.uid() en una tabla aparte.
+ Rate limit de publicar/like/reportar: tabla limites(uid, accion, ultimo) y trigger before insert que rechace si now()-ultimo < 30 s.
+ Orden por comentarios: crear vista confesiones_con_conteo (select c.*, count(r.id) as n_coment from confesiones c left join respuestas r on r.confesion_id = c.id group by c.id) y ordenar por n_coment en servidor.
+
+4) CHECKLIST MANUAL
+ [ ] Con la consola, intenta supabase.from('confesiones').update({oculto:true}) sin sesion: debe fallar.
+ [ ] Llama importar_imagen sin sesion admin: debe fallar.
+ [ ] Pide un buzon ajeno con un ID inventado: no debe devolver nada.
+ [ ] Existe sw.js en la raiz o ignora el 404 (el registro falla en silencio).
+ [ ] manifest.json con name, short_name, start_url, scope, display standalone, theme_color, background_color, lang es e iconos 192/512.
+ [ ] Entra y sal de #video: el LED de la camara debe apagarse.
+ [ ] Pulsa "Ver como se formo": el orden depende de que obtener_lienzo devuelva updated_at como 4to elemento.
+ [ ] blockTemp es solo en memoria: se pierde al recargar (aceptado).
+-->
