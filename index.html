@@ -461,7 +461,7 @@ h1{letter-spacing:-.04em;text-shadow:0 0 80px rgba(34,211,238,.35)}
             <input id="tags" type="text" placeholder="música, fútbol, anime" maxlength="80" autocomplete="off">
             <small>Separados por comas.</small>
           </div>
-          <label class="v-chk"><input type="checkbox" id="edad"> <span>Tengo 18 años o más y acepto las <a href="#" onclick="verTos();return false">normas de uso</a>.</span></label>
+          <label class="v-chk"><input type="checkbox" id="edad"> <span>Me hago responsable de lo que pase cuando entre y acepto las <a href="#" onclick="verTos();return false">normas de uso</a>.</span></label>
           <div class="err" id="landing-err" hidden style="color:var(--red); font-size:12px;"></div>
           <button class="v-go" id="start" onclick="beginFromLanding()">Comenzar</button>
           <div class="v-online" style="justify-content:center;"><span class="v-dot" id="landing-dot"></span><span><b id="landing-count">–</b> personas en línea</span></div>
@@ -526,7 +526,7 @@ h1{letter-spacing:-.04em;text-shadow:0 0 80px rgba(34,211,238,.35)}
 <button id="adminTrigger" onclick="abrirAdmin()" aria-label="Administración" hidden>⚙️</button>
 <button id="tema" aria-label="Cambiar tema">🌓</button>
 <button id="arriba" aria-label="Volver arriba">↑</button>
-<div id="tos" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="tosT" style="z-index:29000"><div class="modal-card adm-card"><h3 id="tosT" style="margin-top:0">📜 Normas de uso</h3><div class="hint" style="line-height:1.55;max-height:50vh;overflow:auto"><p><b>El videochat es solo para mayores de 18 años.</b></p><p>Prohibido: desnudez o contenido sexual, acoso, odio, amenazas, menores, compartir datos personales (teléfonos, enlaces, correos) y spam.</p><p><b>Qué pasa con los reportes:</b> cada reporte guarda fecha, IP, navegador y las últimas líneas del chat como evidencia. Moderación los revisa; si hay infracción se bloquea la IP y, ante contenido ilegal, puede avisarse a las autoridades. Los reportes revisados se eliminan a los 90 días.</p><p>Lo automático (teléfonos, enlaces, spam) se rechaza y lo grave se oculta hasta revisarlo. Eres responsable de lo que publicas.</p></div><button class="btn-post btn-wide" onclick="aceptarTos()">Entendido y acepto</button></div></div>
+<div id="tos" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="tosT" style="z-index:29000"><div class="modal-card adm-card"><h3 id="tosT" style="margin-top:0">📜 Normas de uso</h3><div class="hint" style="line-height:1.55;max-height:50vh;overflow:auto"><p><b>El videochat es para cualquier edad te haces responsable tu mismo al entrar.</b></p><p>Prohibido: desnudez o contenido sexual, acoso, odio, amenazas, menores, compartir datos personales (teléfonos, enlaces, correos) y spam.</p><p><b>Qué pasa con los reportes:</b> cada reporte guarda fecha, IP, navegador y las últimas líneas del chat como evidencia. Moderación los revisa; si hay infracción se bloquea la IP Los reportes revisados se eliminan a los 90 días.</p><p>Lo automático (teléfonos, enlaces, spam) se rechaza y lo grave se oculta hasta revisarlo. Eres responsable de lo que publicas y haces.</p></div><button class="btn-post btn-wide" onclick="aceptarTos()">Entendido y acepto</button></div></div>
 <div id="dlg" class="modal-overlay" role="alertdialog" aria-modal="true" aria-labelledby="dlgT" aria-describedby="dlgP" style="z-index:30000"><div class="modal-card"><h3 id="dlgT" style="margin-top:0"></h3><p id="dlgP" class="hint"></p><input id="dlgIn" type="text" autocomplete="off" hidden aria-label="Respuesta"><div id="turnstileBox" style="display:none;margin:16px 0;min-height:65px"></div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn-sm" id="dlgNo" style="flex:1"></button><button id="dlgOk" class="btn-post" style="flex:1"></button></div></div></div>
 <div id="toast" role="status"></div>
 
@@ -1620,7 +1620,7 @@ const AUTOMOD = [[/(?:\+?\d[\s().-]*){8,}/, 'teléfonos'], [/https?:\/\/|www\.|\
 const automod = t => { const r = AUTOMOD.find(([re]) => re.test(t)); return r ? r[1] : null; };
 // Cloudflare Turnstile: la clave pública va en el HTML; la secreta SOLO en Supabase.
 const TURNSTILE_SITE_KEY = '0x4AAAAAAGY2MfXxO1_vQkKl';
-const TURNSTILE_VERIFY_URL = 'https://rutohcsjlmfqgtflatrg.supabase.co/functions/v1/verify-turnstile';
+const TURNSTILE_VERIFY_URL = 'https://rutohcsjlmfqgtflatrg.supabase.co/functions/v1/index-ts';
 const TURNSTILE_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ1dG9oY3NqbG1mcWd0ZmxhdHJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1OTU4MjcsImV4cCI6MjA5MTE3MTgyN30.Kg1pjBYMZiFpseplMVjfVtd4dT2JTdfkYJV_NtkW7mw';
 
 async function humano() {
