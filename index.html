@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#09090b">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdn.ably.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; connect-src https://rutohcsjlmfqgtflatrg.supabase.co wss://rutohcsjlmfqgtflatrg.supabase.co wss://*.ably.io https://*.ably.io https://0.peerjs.com wss://0.peerjs.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdn.ably.com https://unpkg.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; connect-src https://challenges.cloudflare.com https://rutohcsjlmfqgtflatrg.supabase.co wss://rutohcsjlmfqgtflatrg.supabase.co wss://*.ably.io https://*.ably.io https://0.peerjs.com wss://0.peerjs.com; base-uri 'none'; form-action 'none'; frame-src https://challenges.cloudflare.com; object-src 'none'">
 <meta name="description" content="Confesiones anónimas. Lee, comenta y reacciona.">
 <meta property="og:title" content="🤫 Confesionario">
 <meta property="og:description" content="Confesiones anónimas. Lee, comenta y reacciona.">
@@ -21,6 +21,7 @@
 <script src="https://cdn.ably.com/lib/ably.min-1.js"></script>
 <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 
 <style>
 :root{--bg:#05060f;--glass:rgba(14,16,34,.55);--line:rgba(148,163,255,.14);--cyan:#22d3ee;--accent:#8b5cf6;--pink:#f472b6;--glow:rgba(34,211,238,.35);--ok:#34d399;--ok-bg:rgba(52,211,153,.1);--txt:#eef2ff;--dim:#a3abd0}
@@ -517,7 +518,7 @@ h1{letter-spacing:-.04em;text-shadow:0 0 80px rgba(34,211,238,.35)}
 <button id="tema" aria-label="Cambiar tema">🌓</button>
 <button id="arriba" aria-label="Volver arriba">↑</button>
 <div id="tos" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="tosT" style="z-index:29000"><div class="modal-card adm-card"><h3 id="tosT" style="margin-top:0">📜 Normas de uso</h3><div class="hint" style="line-height:1.55;max-height:50vh;overflow:auto"><p><b>El videochat es solo para mayores de 18 años.</b></p><p>Prohibido: desnudez o contenido sexual, acoso, odio, amenazas, menores, compartir datos personales (teléfonos, enlaces, correos) y spam.</p><p><b>Qué pasa con los reportes:</b> cada reporte guarda fecha, IP, navegador y las últimas líneas del chat como evidencia. Moderación los revisa; si hay infracción se bloquea la IP y, ante contenido ilegal, puede avisarse a las autoridades. Los reportes revisados se eliminan a los 90 días.</p><p>Lo automático (teléfonos, enlaces, spam) se rechaza y lo grave se oculta hasta revisarlo. Eres responsable de lo que publicas.</p></div><button class="btn-post btn-wide" onclick="aceptarTos()">Entendido y acepto</button></div></div>
-<div id="dlg" class="modal-overlay" role="alertdialog" aria-modal="true" aria-labelledby="dlgT" aria-describedby="dlgP" style="z-index:30000"><div class="modal-card"><h3 id="dlgT" style="margin-top:0"></h3><p id="dlgP" class="hint"></p><input id="dlgIn" type="text" autocomplete="off" hidden aria-label="Respuesta"><div style="display:flex;gap:8px;margin-top:12px"><button class="btn-sm" id="dlgNo" style="flex:1"></button><button id="dlgOk" class="btn-post" style="flex:1"></button></div></div></div>
+<div id="dlg" class="modal-overlay" role="alertdialog" aria-modal="true" aria-labelledby="dlgT" aria-describedby="dlgP" style="z-index:30000"><div class="modal-card"><h3 id="dlgT" style="margin-top:0"></h3><p id="dlgP" class="hint"></p><input id="dlgIn" type="text" autocomplete="off" hidden aria-label="Respuesta"><div id="turnstileBox" style="display:none;margin:16px 0;min-height:65px"></div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn-sm" id="dlgNo" style="flex:1"></button><button id="dlgOk" class="btn-post" style="flex:1"></button></div></div></div>
 <div id="toast" role="status"></div>
 
 <script>
@@ -1603,18 +1604,128 @@ async function exportarJSON() {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast('Respaldo descargado.');
 }
 
-// ==== SEGURIDAD: captcha ligero, automoderación, normas y TURN ====
+// ==== SEGURIDAD: Cloudflare Turnstile, automoderación, normas y TURN ====
 const TURN = { urls: '', username: '', credential: '' }; // rellena con tu proveedor TURN (coturn, Metered, Cloudflare)
 const ICE_SERVERS = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }, ...(TURN.urls ? [TURN] : [])];
 const AUTOMOD = [[/(?:\+?\d[\s().-]*){8,}/, 'teléfonos'], [/https?:\/\/|www\.|\b[\w-]+\.(?:com|net|org|io|me|xyz|ly)\b/i, 'enlaces'], [/[\w.+-]+@[\w-]+\.[a-z]{2,}/i, 'correos'], [/(.)\1{9,}/, 'spam repetitivo']];
 const automod = t => { const r = AUTOMOD.find(([re]) => re.test(t)); return r ? r[1] : null; };
+// Cloudflare Turnstile: la clave pública va en el HTML; la secreta SOLO en Supabase.
+const TURNSTILE_SITE_KEY = '0x4AAAAAAGY2MfXxO1_vQkKl';
+const TURNSTILE_VERIFY_URL = 'https://rutohcsjlmfqgtflatrg.supabase.co/functions/v1/verify-turnstile';
+const TURNSTILE_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ1dG9oY3NqbG1mcWd0ZmxhdHJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1OTU4MjcsImV4cCI6MjA5MTE3MTgyN30.Kg1pjBYMZiFpseplMVjfVtd4dT2JTdfkYJV_NtkW7mw';
+
 async function humano() {
-  if (Date.now() - Number(sessionStorage.getItem('humano') || 0) < 30 * 60000) return true;
-  const a = 2 + Math.floor(Math.random() * 8), b = 2 + Math.floor(Math.random() * 8);
-  const r = await dlg({ titulo: 'Verificación rápida', texto: `¿Cuánto es ${a} + ${b}?`, input: true, ok: 'Verificar' });
-  if (r === null) return false;
-  if (parseInt(r, 10) !== a + b) { toast('Respuesta incorrecta.'); return false; }
-  sessionStorage.setItem('humano', String(Date.now())); return true;
+  if (!TURNSTILE_SITE_KEY || TURNSTILE_SITE_KEY.startsWith('REEMPLAZAR_')) {
+    toast('Falta configurar la Site Key de Cloudflare Turnstile.');
+    console.error('Configura TURNSTILE_SITE_KEY en index.html.');
+    return false;
+  }
+
+  if (!window.turnstile) {
+    toast('El CAPTCHA todavía está cargando. Intenta nuevamente.');
+    return false;
+  }
+
+  const o = $('dlg');
+  const inp = $('dlgIn');
+  const box = $('turnstileBox');
+  const b = $('dlgOk');
+  const no = $('dlgNo');
+  const prev = document.activeElement;
+
+  return await new Promise(resolve => {
+    let terminado = false;
+    let widgetId = null;
+
+    const limpiar = (resultado) => {
+      if (terminado) return;
+      terminado = true;
+      if (widgetId !== null && window.turnstile) {
+        try { window.turnstile.remove(widgetId); } catch (_) {}
+      }
+      box.innerHTML = '';
+      box.style.display = 'none';
+      inp.hidden = true;
+      b.hidden = false;
+      no.hidden = false;
+      o.style.display = 'none';
+      o.onkeydown = b.onclick = no.onclick = null;
+      if (prev && prev.focus) prev.focus();
+      resolve(resultado);
+    };
+
+    $('dlgT').textContent = 'Verificación de seguridad';
+    $('dlgP').textContent = 'Completa la verificación de Cloudflare para continuar.';
+    inp.hidden = true;
+    box.innerHTML = '';
+    box.style.display = 'block';
+    b.hidden = true;
+    no.hidden = false;
+    no.textContent = 'Cancelar';
+    no.onclick = () => limpiar(null);
+    o.onkeydown = e => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        limpiar(null);
+      }
+    };
+    o.style.display = 'flex';
+
+    try {
+      widgetId = window.turnstile.render(box, {
+        sitekey: TURNSTILE_SITE_KEY,
+        theme: 'auto',
+        callback: async (token) => {
+          // El token se valida en servidor mediante Cloudflare Siteverify,
+          // invocado desde una Supabase Edge Function.
+          try {
+            b.hidden = false;
+            b.disabled = true;
+            b.textContent = 'Verificando...';
+            const response = await fetch(TURNSTILE_VERIFY_URL, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'apikey': TURNSTILE_SUPABASE_ANON_KEY,
+                'Authorization': 'Bearer ' + TURNSTILE_SUPABASE_ANON_KEY
+              },
+              body: JSON.stringify({ token })
+            });
+            const result = await response.json().catch(() => ({}));
+            if (!response.ok || result.success !== true) {
+              toast('Cloudflare no pudo validar la verificación. Intenta otra vez.');
+              limpiar(null);
+              return;
+            }
+            limpiar(true);
+          } catch (error) {
+            console.error('Error verificando Turnstile:', error);
+            toast('No se pudo conectar con el servicio de verificación.');
+            limpiar(null);
+          } finally {
+            b.disabled = false;
+            b.textContent = 'Aceptar';
+          }
+        },
+        'error-callback': () => {
+          toast('No se pudo cargar el CAPTCHA. Recarga e intenta nuevamente.');
+          limpiar(null);
+        },
+        'expired-callback': () => {
+          toast('La verificación venció. Intenta nuevamente.');
+          limpiar(null);
+        },
+        'timeout-callback': () => {
+          toast('La verificación tardó demasiado. Intenta nuevamente.');
+          limpiar(null);
+        }
+      });
+    } catch (error) {
+      console.error('No se pudo iniciar Turnstile:', error);
+      toast('No se pudo iniciar Cloudflare Turnstile.');
+      limpiar(null);
+    }
+  });
 }
 function verTos() { $('tos').style.display = 'flex'; $('tos').querySelector('button').focus(); }
 function aceptarTos() { guardar('tos_v1', true); $('tos').style.display = 'none'; }
