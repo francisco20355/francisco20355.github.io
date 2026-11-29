@@ -91,6 +91,10 @@ select{background:rgba(5,6,15,.6);color:var(--txt);border:1px solid var(--line);
 .estado p{color:var(--dim);margin:0 0 20px;line-height:1.5}
 .skeleton{height:150px;border-radius:22px;margin-bottom:18px;background:linear-gradient(90deg,rgba(148,163,255,.04),rgba(148,163,255,.1),rgba(148,163,255,.04));background-size:200% 100%}
 footer{color:var(--dim);font-size:.8rem;text-align:center;padding:20px 0 90px}
+.site-footer{font-size:.72rem;line-height:1.7;opacity:.78;letter-spacing:.01em}
+.site-footer div{margin:2px 0}
+.site-footer a{text-decoration:none}
+.site-footer a:hover{text-decoration:underline;opacity:1}
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(3,4,12,.82);z-index:10000;align-items:center;justify-content:center;backdrop-filter:blur(10px)}
 .modal-card{padding:30px 25px;width:90%;max-width:400px;text-align:center;border-color:rgba(139,92,246,.5);box-shadow:0 0 50px -12px var(--accent);max-height:90vh;overflow:auto}
 .modal-card input{width:100%;padding:15px;margin:8px 0;border-radius:14px;border:1px solid var(--line);background:rgba(5,6,15,.6);color:#fff;text-align:center;font-size:1rem}
@@ -465,7 +469,12 @@ h1{letter-spacing:-.04em;text-shadow:0 0 80px rgba(34,211,238,.35)}
       </div>
     </div>
   </div>
-  <footer>Confesionario &copy; 2026 · <a href="#" onclick="verTos();return false" style="color:inherit">Normas y privacidad</a></footer>
+  <footer class="site-footer">
+  <div>Confesionario · Proyecto independiente desde 2024</div>
+  <div>&copy; 2024–2026 Confesionario. Todos los derechos reservados.</div>
+  <div>Las publicaciones pertenecen a sus respectivos autores.</div>
+  <div><a href="#" onclick="verTos();return false" style="color:inherit">Normas y privacidad</a></div>
+</footer>
 </main>
 
 <div id="panelAdmin" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="admT">
